@@ -131,7 +131,7 @@ async function writeRecord(env,module,record) {
   const duplicate=all.find(r=>String(r[module.id])===id);
   if(duplicate)throw new Error("ID data sudah digunakan. Periksa kembali NIS atau ID.");
   const range=encodeURIComponent("'"+module.title+"'!A:Z");
-  await googleRequest(env,"/values/"+range+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:JSON.stringify({majorDimension:"ROWS",values:[sheetRow(module,record)]})});
+  await googleRequest(env,"/values/"+range+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",{method:"POST",body:JSON.stringify({majorDimension:"ROWS",values:[sheetRow(module,record)]})});
 }
 async function updateRecord(env,module,id,record) {
   const all=await readRecords(env,module);const index=all.findIndex(r=>String(r[module.id])===String(id));
@@ -139,7 +139,7 @@ async function updateRecord(env,module,id,record) {
   record[module.id]=id;
   const rowNumber=index+2;const lastColumn=String.fromCharCode(64+module.columns.length);
   const range=encodeURIComponent("'"+module.title+"'!A"+rowNumber+":"+lastColumn+rowNumber);
-  await googleRequest(env,"/values/"+range+"?valueInputOption=USER_ENTERED",{method:"PUT",body:JSON.stringify({majorDimension:"ROWS",values:[sheetRow(module,record)]})});
+  await googleRequest(env,"/values/"+range+"?valueInputOption=RAW",{method:"PUT",body:JSON.stringify({majorDimension:"ROWS",values:[sheetRow(module,record)]})});
 }
 async function deleteRecord(env,module,id) {
   const all=await readRecords(env,module);const index=all.findIndex(r=>String(r[module.id])===String(id));
@@ -155,6 +155,8 @@ async function handle(request,env) {
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"BES Management API",database:"Google Sheets",configured:Boolean(env.GOOGLE_SHEET_ID&&env.GOOGLE_SERVICE_ACCOUNT_JSON)},200,cors);
   if(path==="/api/login"&&request.method==="POST"){
     if(!env.ADMIN_USERNAME||!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:"Akun administrator belum dikonfigurasi di Cloudflare Worker."},503,cors);
+    if(!env.GOOGLE_SHEET_ID||!env.GOOGLE_SERVICE_ACCOUNT_JSON)return json({error:"Database Google Sheets belum dikonfigurasi di Cloudflare Worker."},503,cors);
+    try{await spreadsheetSheets(env);}catch(e){return json({error:"Koneksi Google Sheets belum siap: "+e.message},503,cors);}
     let body;try{body=await request.json();}catch{return json({error:"Format permintaan tidak valid."},400,cors);}
     if(!constantTimeEqual(body.username,env.ADMIN_USERNAME)||!constantTimeEqual(body.password,env.ADMIN_PASSWORD))return json({error:"Nama pengguna atau kata sandi salah."},401,cors);
     return json({ok:true,token:await issueSession(env,env.ADMIN_USERNAME),expiresIn:43200},200,cors);
