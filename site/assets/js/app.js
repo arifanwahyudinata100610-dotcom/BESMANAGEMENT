@@ -32,7 +32,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const headers = () => ({ "Content-Type":"application/json", "Authorization":"Bearer " + state.token });
   function toast(message){ const el=$("toast"); el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2600); }
-  function setConnection(online){ state.connected=online; $("connectionDot").classList.toggle("online",online); $("connectionLabel").textContent=online?"Database terhubung":"Belum terhubung"; $("setupBanner").hidden=online; $("logoutButton").hidden=!online; }
+  function setConnection(online){ state.connected=online; $("connectionDot").classList.toggle("online",online); $("connectionLabel").textContent=online?"Database terhubung":"Belum terhubung"; $("setupBanner").hidden=online; $("logoutButton").hidden=!online; $("setupDatabaseButton").hidden=!online; }
   async function api(path,options){
     if(!apiReady) throw new Error("Alamat Cloudflare Worker belum diatur. Ikuti panduan pada README.");
     const response=await fetch(apiBase+path,{...options,headers:{...(options&&options.headers||{}),...(state.token?{"Authorization":"Bearer "+state.token}:{})}});
@@ -129,6 +129,7 @@
     $("closeRecordButton").addEventListener("click",closeRecord);$("cancelRecordButton").addEventListener("click",closeRecord);
     $("closeLoginButton").addEventListener("click",()=>$("loginModal").hidden=true);
     $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="";const data=new FormData(e.currentTarget);try{await login(data.get("username"),data.get("password"));}catch(err){$("loginError").textContent=err.message;}});
+    $("setupDatabaseButton").addEventListener("click",async()=>{try{const result=await api("/api/setup",{method:"POST",headers:headers(),body:"{}"});toast("Database siap. "+result.tabs+" tab tersedia.");await loadDashboardCounts();if(!$("moduleView").hidden)await loadModule(state.module);}catch(e){toast("Gagal menyiapkan database: "+e.message);}});
     $("logoutButton").addEventListener("click",()=>{state.token="";sessionStorage.removeItem(tokenKey);setConnection(false);toast("Anda telah keluar.");showView("dashboard");});
     $("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
   }
