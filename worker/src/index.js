@@ -156,9 +156,9 @@ async function handle(request,env) {
   if(path==="/api/login"&&request.method==="POST"){
     if(!env.ADMIN_USERNAME||!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:"Akun administrator belum dikonfigurasi di Cloudflare Worker."},503,cors);
     if(!env.GOOGLE_SHEET_ID||!env.GOOGLE_SERVICE_ACCOUNT_JSON)return json({error:"Database Google Sheets belum dikonfigurasi di Cloudflare Worker."},503,cors);
-    try{await spreadsheetSheets(env);}catch(e){return json({error:"Koneksi Google Sheets belum siap: "+e.message},503,cors);}
     let body;try{body=await request.json();}catch{return json({error:"Format permintaan tidak valid."},400,cors);}
     if(!constantTimeEqual(body.username,env.ADMIN_USERNAME)||!constantTimeEqual(body.password,env.ADMIN_PASSWORD))return json({error:"Nama pengguna atau kata sandi salah."},401,cors);
+    try{await spreadsheetSheets(env);}catch(e){return json({error:"Koneksi Google Sheets belum siap: "+e.message},503,cors);}
     return json({ok:true,token:await issueSession(env,env.ADMIN_USERNAME),expiresIn:43200},200,cors);
   }
   if(!await verifySession(request,env))return json({error:"Sesi tidak valid atau sudah berakhir. Silakan masuk kembali."},401,cors);
