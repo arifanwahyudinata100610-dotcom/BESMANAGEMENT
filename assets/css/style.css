@@ -59,3 +59,47 @@ a{text-decoration:none;color:inherit}
 .notice-card{background:#fffaf0;border:1px solid #ead8ae;border-left:4px solid #d8b56b;border-radius:11px;padding:15px 18px;margin:-10px 0 27px}
 .notice-card strong{display:block;color:#76561d;font-size:12px;margin-bottom:5px}
 .notice-card p{color:#776b54;font-size:11px;line-height:1.65}
+
+/* Modul Data Santri */
+.santri-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.alert{padding:13px 16px;border-radius:10px;margin-bottom:18px;font-size:12px;line-height:1.5}
+.alert-success{background:#eaf7f0;color:#176b45;border:1px solid #bde8d0}
+.alert-danger{background:#fff0ef;color:#a63832;border:1px solid #f3c3bf}
+.alert-warning{background:#fff8e8;color:#85631d;border:1px solid #f0dfb4}
+.santri-form-panel,.santri-list-panel{margin-bottom:22px}
+.santri-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field label{font-size:11px;font-weight:700;color:#344258}
+.field label span{color:#b34a3f}
+.field input,.field select{width:100%;min-height:41px;border:1px solid #dfe5ed;border-radius:8px;padding:10px 12px;background:#fff;color:#25334a;font:inherit;font-size:12px;outline:none}
+.field input:focus,.field select:focus{border-color:#caa85f;box-shadow:0 0 0 3px #d8b56b22}
+.field small{font-size:10px;color:#929dad;line-height:1.4}
+.form-actions{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:9px 14px;border:0;border-radius:8px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.button-primary{background:#101e38;color:#f2d28e}
+.button-primary:hover{background:#243b5e}
+.button-light{background:#f0f2f6;color:#46546a}
+.button-light:hover{background:#e4e8ef}
+.filter-form{display:grid;grid-template-columns:minmax(180px,2fr) minmax(120px,1fr) minmax(150px,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}
+.filter-actions{display:flex;gap:7px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid #edf0f4;border-radius:10px}
+.santri-table{min-width:850px;width:100%;border-collapse:collapse}
+.santri-table th,.santri-table td{padding:13px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:11px;white-space:nowrap}
+.santri-table th{background:#f8f9fb;color:#748197;font-size:10px;letter-spacing:.3px}
+.santri-table tbody tr:last-child td{border-bottom:0}
+.santri-table tbody tr:hover{background:#fcfcfd}
+.class-badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#f5ecd9;color:#8b692b;font-size:10px;font-weight:800}
+.status-badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.status-active{background:#e9f7ef;color:#23764f}
+.status-inactive{background:#f0f1f4;color:#697386}
+.row-actions{display:flex;align-items:center;gap:6px}
+.row-actions form{margin:0}
+.button-small{min-height:29px;padding:6px 9px;font-size:10px}
+.button-edit{background:#edf3fb;color:#315b8c}
+.button-delete{background:#fff0ef;color:#a63832}
+.button-edit:hover{background:#dfeafa}
+.button-delete:hover{background:#fbe0dd}
+.empty-state{text-align:center!important;color:#8792a2;padding:28px!important;white-space:normal!important}
+.table-note{font-size:10px;color:#929dad;margin-top:11px;line-height:1.5}
+@media(max-width:1050px){.filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.santri-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.santri-form{grid-template-columns:1fr}.filter-form{grid-template-columns:1fr}.form-actions{align-items:center}.santri-summary .stat-card{padding:15px}}
