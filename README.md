@@ -1,28 +1,41 @@
 # BES MANAGEMENT SYSTEM
 
-Sistem informasi administrasi Badan Eksekutif Santri berbasis PHP dan MySQL.
+Sistem administrasi Badan Eksekutif Santri.
 
-## Teknologi
-- PHP 8+
-- MySQL / MariaDB
-- HTML, CSS, JavaScript
-- XAMPP
+## Demo GitHub Pages
 
-## Menjalankan secara lokal
-1. Letakkan folder proyek ini di dalam folder `htdocs` milik XAMPP.
-2. Jalankan Apache dan MySQL dari XAMPP Control Panel.
-3. Buka phpMyAdmin melalui `http://localhost/phpmyadmin`.
-4. Buat database bernama `bes_management`.
-5. Jalankan isi file `database/schema.sql` melalui menu SQL.
-6. Periksa pengaturan koneksi di `config/database.php`.
-7. Buka `http://localhost/BES-MANAGEMENT/` (sesuaikan nama folder jika berbeda).
+GitHub Pages hanya menjalankan file statis (HTML, CSS, dan JavaScript). Karena itu, halaman yang diterbitkan adalah pratinjau dashboard dari `index.html`. Statistik database dan fitur simpan/edit belum aktif pada GitHub Pages.
 
-## Struktur
-- `index.php` — dashboard utama
-- `config/database.php` — koneksi MySQL
-- `test-koneksi.php` — pemeriksaan koneksi
-- `assets/css/style.css` — tampilan Navy Blue + Gold
-- `database/schema.sql` — struktur enam tabel awal
+## Menjalankan versi penuh secara lokal
 
-## Catatan keamanan
-Konfigurasi bawaan ditujukan untuk XAMPP lokal. Sebelum dipasang di hosting, gunakan akun database khusus dengan kata sandi kuat, nonaktifkan tampilan error kepada pengunjung, dan hapus/nonaktifkan `test-koneksi.php`.
+Versi PHP + MySQL tetap tersedia untuk XAMPP:
+
+1. Letakkan proyek di dalam folder `htdocs` XAMPP.
+2. Jalankan Apache dan MySQL.
+3. Buat database bernama `bes_management` melalui phpMyAdmin.
+4. Jalankan isi `database/schema.sql` melalui menu SQL.
+5. Periksa pengaturan di `config/database.php`.
+6. Buka `http://localhost/BES-MANAGEMENT/`.
+
+## Mengaktifkan GitHub Pages
+
+1. Buka repository **Settings → Pages**.
+2. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
+3. Simpan pengaturan jika diminta.
+4. Buka tab **Actions**, lalu tunggu workflow **Deploy BES Management to GitHub Pages** selesai.
+5. Setelah berhasil, alamat situs akan tampil di **Settings → Pages**.
+
+Workflow menerbitkan hanya `index.html` dan `assets/css/style.css`. File PHP dan skema database tidak disalin ke situs publik.
+
+## Struktur penting
+
+- `index.html` — dashboard statis untuk GitHub Pages.
+- `index.php` — dashboard PHP untuk server lokal/hosting PHP.
+- `config/database.php` — koneksi MySQL.
+- `database/schema.sql` — struktur database.
+- `assets/css/style.css` — desain Navy Blue + Gold.
+- `.github/workflows/pages.yml` — proses penerbitan otomatis.
+
+## Catatan
+
+Untuk fitur database yang bisa menyimpan dan mengelola data bersama, gunakan hosting yang mendukung PHP dan MySQL atau siapkan backend/API terpisah. Jangan mengunggah kata sandi database atau data pribadi santri ke repository publik.
