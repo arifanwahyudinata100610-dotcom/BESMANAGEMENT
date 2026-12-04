@@ -103,3 +103,50 @@ a{text-decoration:none;color:inherit}
 .table-note{font-size:10px;color:#929dad;margin-top:11px;line-height:1.5}
 @media(max-width:1050px){.filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.santri-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.santri-form{grid-template-columns:1fr}.filter-form{grid-template-columns:1fr}.form-actions{align-items:center}.santri-summary .stat-card{padding:15px}}
+
+
+/* HALAMAN DATA SANTRI */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;padding:11px 15px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.button-primary{background:var(--navy);color:#fff}
+.button-primary:hover{background:#243b5e}
+.button-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.button-light:hover{border-color:var(--gold);background:#fffaf0}
+.alert{padding:13px 16px;border-radius:10px;margin-bottom:17px;font-size:12px}
+.alert-success{background:#eaf7ef;color:#17633d;border:1px solid #cbead6}
+.alert-error{background:#fff0ef;color:#a32d26;border:1px solid #f5d1cd}
+.mini-stats{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:13px;margin-bottom:18px}
+.mini-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mini-stat span{display:block;color:var(--muted);font-size:11px}
+.mini-stat strong{display:block;margin-top:7px;color:var(--navy);font-size:23px}
+.form-panel,.table-panel{margin-bottom:20px}
+.form-panel .panel-heading,.table-panel .panel-heading{margin-bottom:18px}
+.santri-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.santri-form label,.filter-form label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.santri-form label span,.filter-form label span{font-size:11px;font-weight:700;color:#59677a}
+.santri-form label b{color:#b34a3d}
+.santri-form label small{font-weight:400;color:var(--muted)}
+.santri-form input,.santri-form select,.filter-form input,.filter-form select{width:100%;min-width:0;background:#fff;border:1px solid #dfe5ed;border-radius:8px;padding:11px 12px;color:var(--ink);font:inherit;font-size:12px;outline:none}
+.santri-form input:focus,.santri-form select:focus,.filter-form input:focus,.filter-form select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b56b25}
+.form-actions{display:flex;align-items:center;gap:9px;grid-column:1/-1;margin-top:3px}
+.text-link{font-size:11px;color:#98712e;font-weight:700}
+.result-count{font-size:10px;color:var(--muted);background:#f3f5f8;padding:7px 10px;border-radius:20px}
+.filter-form{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(110px,1fr)) auto;gap:10px;align-items:end;margin-bottom:17px}
+.filter-form label span{font-size:10px}
+.filter-actions{display:flex;gap:7px}
+.table-wrap{width:100%;overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;min-width:760px}
+.data-table th,.data-table td{padding:13px 11px;border-bottom:1px solid var(--line);text-align:left;font-size:11px;white-space:nowrap}
+.data-table th{background:#f8f9fb;color:#728096;font-weight:800;font-size:10px}
+.data-table td{color:#465368}
+.data-table td strong{color:var(--navy);font-size:11px}
+.status-pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.status-active{background:#eaf7ef;color:#217346}
+.status-inactive{background:#f0f1f4;color:#737d8c}
+.row-actions{display:flex;align-items:center;gap:9px}
+.row-actions form{display:inline}
+.action-edit,.action-delete{border:0;background:none;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.action-edit{color:#9a742e}
+.action-delete{color:#b34a3d}
+.empty-state{text-align:center!important;color:var(--muted)!important;padding:28px 12px!important;white-space:normal!important}
+@media(max-width:1100px){.filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-actions{grid-column:1/-1}}
+@media(max-width:600px){.santri-form{grid-template-columns:1fr}.mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-form{grid-template-columns:1fr}.filter-actions{grid-column:auto}.form-actions{flex-wrap:wrap}.result-count{display:none}}
