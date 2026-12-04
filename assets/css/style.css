@@ -53,3 +53,9 @@ a{text-decoration:none;color:inherit}
 @media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-content{padding:25px}}
 @media(max-width:700px){.app-shell{display:block}.sidebar{width:100%;padding:15px}.brand{padding-bottom:15px}.menu-label{margin-top:15px}.nav-link{display:inline-flex;padding:9px;font-size:11px}.sidebar-bottom{display:none}.main-content{padding:20px 14px}.topbar{align-items:flex-start}.admin-chip{padding:7px}.welcome-card{padding:23px}.welcome-seal{display:none}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.stats-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}.topbar h1{font-size:23px}}
+
+
+/* GitHub Pages preview notice */
+.notice-card{background:#fffaf0;border:1px solid #ead8ae;border-left:4px solid #d8b56b;border-radius:11px;padding:15px 18px;margin:-10px 0 27px}
+.notice-card strong{display:block;color:#76561d;font-size:12px;margin-bottom:5px}
+.notice-card p{color:#776b54;font-size:11px;line-height:1.65}
