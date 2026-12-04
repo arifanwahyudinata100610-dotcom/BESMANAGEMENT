@@ -1,0 +1,7 @@
+name = "bes-management-api"
+main = "src/index.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[vars]
+CORS_ORIGIN = "https://arifanwahyudinata100610-dotcom.github.io"

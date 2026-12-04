@@ -1,5 +1,7 @@
-/vendor/
-/.env
-.DS_Store
-Thumbs.db
-*.log
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.pem
+*service-account*.json
