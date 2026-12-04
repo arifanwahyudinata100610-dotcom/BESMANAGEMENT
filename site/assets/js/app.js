@@ -32,7 +32,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const headers = () => ({ "Content-Type":"application/json", "Authorization":"Bearer " + state.token });
   function toast(message){ const el=$("toast"); el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2600); }
-  function setConnection(online){ state.connected=online; $("connectionDot").classList.toggle("online",online); $("connectionLabel").textContent=online?"Database terhubung":"Belum terhubung"; $("setupBanner").hidden=online; $("logoutButton").hidden=!online; $("setupDatabaseButton").hidden=!online; }
+  function setConnection(online){ state.connected=online; $("connectionDot").classList.toggle("online",online); $("connectionLabel").textContent=online?"Database terhubung":"Belum terhubung"; $("setupBanner").hidden=online; $("logoutButton").hidden=!online; $("setupDatabaseButton").hidden=!online; $("loginButton").hidden=online; }
   async function api(path,options){
     if(!apiReady) throw new Error("Alamat Cloudflare Worker belum diatur. Ikuti panduan pada README.");
     const response=await fetch(apiBase+path,{...options,headers:{...(options&&options.headers||{}),...(state.token?{"Authorization":"Bearer "+state.token}:{})}});
@@ -121,6 +121,7 @@
       const edit=e.target.closest("[data-edit]");if(edit){const m=modules[state.module];const row=state.records.find(r=>String(r[m.id])===edit.dataset.edit);if(row)openRecord(row);}
       const del=e.target.closest("[data-delete]");if(del)deleteRecord(del.dataset.delete);
     });
+    $("loginButton").addEventListener("click",showLogin);
     $("addButton").addEventListener("click",()=>{if(!state.token){showLogin();return;}openRecord(null);});
     $("refreshButton").addEventListener("click",()=>loadModule(state.module));
     $("exportButton").addEventListener("click",exportCsv);
