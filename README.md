@@ -39,3 +39,8 @@ Workflow menerbitkan hanya `index.html` dan `assets/css/style.css`. File PHP dan
 ## Catatan
 
 Untuk fitur database yang bisa menyimpan dan mengelola data bersama, gunakan hosting yang mendukung PHP dan MySQL atau siapkan backend/API terpisah. Jangan mengunggah kata sandi database atau data pribadi santri ke repository publik.
+
+
+## Modul Data Santri
+
+Halaman `pages/santri.php` menyediakan fitur tambah, lihat, cari, filter kelas, urutkan, ubah, dan hapus data santri. Modul ini dijalankan pada PHP + MySQL (XAMPP atau hosting PHP), bukan pada GitHub Pages.
